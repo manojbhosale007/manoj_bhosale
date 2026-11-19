@@ -1,0 +1,70 @@
+.navbar {
+    padding: 18px 0;
+    transition: .4s;
+}
+
+.navbar-transparent {
+    background: transparent;
+}
+
+.navbar-scroll {
+    background: rgba(5, 8, 22, .95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0,0,0,.35);
+}
+
+.navbar-brand {
+    font-size: 28px;
+    color: white !important;
+}
+
+.text-purple {
+    color: #8b5cf6;
+}
+
+.nav-link {
+    color: #d1d5db !important;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-link:hover {
+    color: #8b5cf6 !important;
+}
+
+.active-link {
+    color: #8b5cf6 !important;
+}
+
+.social-icon {
+    color: #d1d5db;
+    transition: .3s;
+}
+
+.social-icon:hover {
+    color: #8b5cf6;
+}
+
+.navbar-toggler {
+    border: none;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+.navbar-nav .nav-item {
+    margin: 0 12px;
+}
+
+.navbar-nav .nav-link {
+    font-size: 17px;
+    font-weight: 500;
+    padding: 8px 12px !important;
+}
+
+@media (max-width: 991px) {
+    .navbar-nav .nav-item {
+        margin: 8px 0;
+    }
+}
+

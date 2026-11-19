@@ -1,0 +1,15 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #050414;
+  font-family: "Poppins", sans-serif;
+  color: white;
+}
+
+* {
+  box-sizing: border-box;
+}
