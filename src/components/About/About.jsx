@@ -41,7 +41,7 @@ const About = () => {
 
             <div className="mt-5 d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
               <a
-                href="https://drive.google.com/file/d/1yFuV3R-rZP02ayrIREJgjeqBcVNPNS1H/view?usp=sharing"
+                href="https://drive.google.com/file/d/1CKh8wGLPf2OD5MEdas3qieaOqW-R8eAs/view?usp=sharing"
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-primary px-4 py-3 fw-semibold resume-btn"

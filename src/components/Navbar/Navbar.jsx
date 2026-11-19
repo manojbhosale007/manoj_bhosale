@@ -5,6 +5,7 @@ import "./Navbar.css";
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState("about");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -12,27 +13,11 @@ const Navbar = () => {
     };
 
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
-
-  const handleMenuClick = (id) => {
-    setActiveSection(id);
-
-    const section = document.getElementById(id);
-
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-
-    const navbar = document.getElementById("navbarNav");
-
-    if (navbar.classList.contains("show")) {
-      navbar.classList.remove("show");
-    }
-  };
 
   const menuItems = [
     { id: "about", label: "About" },
@@ -43,10 +28,24 @@ const Navbar = () => {
     { id: "contact", label: "Contact" },
   ];
 
+  const handleMenuClick = (id) => {
+    setActiveSection(id);
+    setIsMenuOpen(false);
+
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   return (
     <nav
-      className={`navbar navbar-expand-lg navbar-dark fixed-top ${
-        isScrolled ? "navbar-scroll" : "navbar-transparent"
+      className={`navbar navbar-expand-md navbar-dark fixed-top ${
+        isScrolled || isMenuOpen ? "navbar-scroll" : "navbar-transparent"
       }`}
     >
       <div className="container">
@@ -70,21 +69,27 @@ const Navbar = () => {
         {/* Mobile Toggle */}
 
         <button
-          className="navbar-toggler"
+          className={`navbar-toggler ${isMenuOpen ? "" : "collapsed"}`}
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
+          aria-label="Toggle navigation"
+          aria-expanded={isMenuOpen}
+          aria-controls="navbarNav"
+          onClick={() => setIsMenuOpen((prev) => !prev)}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        {/* Menu */}
+        {/* Navigation Menu */}
 
-        <div className="collapse navbar-collapse" id="navbarNav">
+        <div
+          className={`collapse navbar-collapse ${isMenuOpen ? "show" : ""}`}
+          id="navbarNav"
+        >
           <ul className="navbar-nav mx-auto">
             {menuItems.map((item) => (
               <li className="nav-item" key={item.id}>
                 <button
+                  type="button"
                   className={`nav-link btn border-0 ${
                     activeSection === item.id ? "active-link" : ""
                   }`}
@@ -98,12 +103,13 @@ const Navbar = () => {
 
           {/* Social Icons */}
 
-          <div className="d-flex gap-3">
+          <div className="navbar-social d-flex gap-3">
             <a
               href="https://github.com/manojbhosale007"
               target="_blank"
               rel="noreferrer"
               className="social-icon"
+              aria-label="GitHub"
             >
               <FaGithub size={22} />
             </a>
@@ -113,6 +119,7 @@ const Navbar = () => {
               target="_blank"
               rel="noreferrer"
               className="social-icon"
+              aria-label="LinkedIn"
             >
               <FaLinkedin size={22} />
             </a>
