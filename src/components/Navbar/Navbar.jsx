@@ -115,7 +115,7 @@ const Navbar = () => {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/manoj-bhosale-462824346/"
               target="_blank"
               rel="noreferrer"
               className="social-icon"

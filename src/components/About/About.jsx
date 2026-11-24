@@ -9,7 +9,7 @@ const About = () => {
       <div className="container">
         <div className="row align-items-center gy-5">
           {/* Left Content */}
-          <div className="col-lg-6 text-center text-lg-start order-2 order-lg-1">
+          <div className="col-md-6 text-center text-md-start order-2 order-md-1">
             <p className="text-secondary fs-5 mb-2">Hi, I'm</p>
 
             <h1 className="display-3 fw-bold text-white">
@@ -39,7 +39,7 @@ const About = () => {
               user-friendly interfaces with clean and maintainable code.
             </p>
 
-            <div className="mt-5 d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+            <div className="mt-5 d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-md-start">
               <a
                 href="https://drive.google.com/file/d/1CKh8wGLPf2OD5MEdas3qieaOqW-R8eAs/view?usp=sharing"
                 target="_blank"
